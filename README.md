@@ -1,5 +1,7 @@
 # VEA Control Center
 
+**Version 2.0** · [Changelog](CHANGELOG.md)
+
 A native Android app to control the **VEA WhatsApp bot** on a VPS over SSH — live
 terminal, remote JS eval, shell commands, logs, bot control, and management actions —
 all from your phone, without exposing any bot port to the internet.
