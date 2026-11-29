@@ -32,10 +32,7 @@ android {
                 val storePass = System.getenv("VEA_KEYSTORE_PASS")
                     ?: if (buildingRelease) error("Set VEA_KEYSTORE_PASS to build a release APK.") else ""
                 storePassword = storePass
-                // Alias inside keystore/release.jks. It keeps its original key-entry name:
-                // the alias does not affect app identity (applicationId + certificate do),
-                // and renaming a keystore entry would mean re-signing with a new key.
-                keyAlias = System.getenv("VEA_KEY_ALIAS") ?: "gxidremote"
+                keyAlias = System.getenv("VEA_KEY_ALIAS") ?: "veacontrol"
                 keyPassword = System.getenv("VEA_KEY_PASS") ?: storePass
             }
         }

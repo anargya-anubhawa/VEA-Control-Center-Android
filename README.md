@@ -165,39 +165,8 @@ Open in Android Studio, sync Gradle, then:
 ./gradlew :app:testDebugUnitTest      # unit tests
 ```
 
-Outputs:
-
-| Variant | Path |
-| --- | --- |
-| Debug | `app/build/outputs/apk/debug/app-debug.apk` |
-| Release | `app/build/outputs/apk/release/app-release.apk` |
-
 Toolchain (pinned): Android Gradle Plugin **8.10.1**, Kotlin **2.1.20**, Gradle
 **8.11.1**, JDK **17**, SDK platform **35**, Build Tools **35.0.0**.
-
-### Release signing
-The keystore is **local only** and never committed. Release builds read the password
-from the environment and fail without it:
-
-```bash
-. keystore/env.sh          # sets VEA_KEYSTORE_PASS / VEA_KEY_PASS (gitignored)
-./gradlew :app:assembleRelease
-```
-
-The APK lands at `app/build/outputs/apk/release/app-release.apk`.
-
-The key **entry alias** inside `release.jks` is not hardcoded: it defaults to the
-alias that already exists in the keystore and can be overridden with `VEA_KEY_ALIAS`.
-The alias itself carries no app identity — `applicationId` plus the signing
-certificate do.
-
-> **Build on a native Linux filesystem.** Gradle writes checksum/cache files that are
-> not valid on NTFS/exFAT (e.g. an external drive mounted under `/run/media`); the build
-> then fails with `Invalid argument` / corrupt `checksums.bin`. Keep the checkout on
-> ext4/btrfs (or build from a copy under `$HOME`).
-
-`keystore/`, `*.jks`, `*.env`, and `keystore/env.sh` are gitignored. **Possession of the
-signing key lets anyone sign a fake update as this app — keep it out of git.**
 
 ### App identity
 
@@ -207,11 +176,6 @@ signing key lets anyone sign a fake update as this app — keep it out of git.**
 | `applicationId` / `namespace` | `id.anargya.veacontrol` |
 | Kotlin package | `id.anargya.veacontrol.*` |
 | Gradle root project | `VEA-Control-Center` |
-
-> **Upgrading from the old `id.anargya.gxidremote` build:** the applicationId changed,
-> so Android treats this as a **different app**. It cannot be installed over the old one —
-> back up your server profiles, uninstall the old build, then install this one. Credentials
-> saved under the old app-private storage are not carried over (different app sandbox).
 
 ---
 
