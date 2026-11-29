@@ -1,0 +1,46 @@
+# ─────────────────────────── Gradle / build ───────────────────────────
+.gradle/
+.kotlin/
+**/build/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# ─────────────────────────── IDE / OS ───────────────────────────
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+*.swp
+*~
+
+# ─────────────────── local machine config (never commit) ───────────────────
+# `local.properties` holds this machine's absolute SDK path.
+local.properties
+*.log
+
+# ─────────────────── signing material (SECRET) ───────────────────
+# Release signing is local-only. Never commit the keystore, its passwords,
+# or any env file — possession of the key lets anyone sign a fake update.
+keystore/
+*.jks
+*.keystore
+.env
+*.env
+env.sh
+
+# ─────────────────── build outputs (never commit) ───────────────────
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+output-metadata.json
+baseline-prof.txt
+release/
+
+# ─────────────────── tooling ───────────────────
+.opencode/
+
+# Built APKs copied out for convenience (regenerate with ./gradlew assembleRelease)
+dist/
